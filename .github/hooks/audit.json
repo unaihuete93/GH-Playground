@@ -1,10 +1,11 @@
 {
+  "version": 1,
   "hooks": {
-    "PreToolUse": [
+    "preToolUse": [
       {
         "type": "command",
         "command": "python3 .github/hooks/log_tool_use.py",
-        "timeout": 10
+        "timeoutSec": 10
       }
     ]
   }

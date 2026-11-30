@@ -13,6 +13,12 @@ NOTES:
 - custom skills (only available in VS Code Insiders? check https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
 - demo skill added at .github/skills/docs-page-writer/SKILL.md to create docs pages in the docs folder
 
+## Copilot tool-use logging
+
+The repository hook requires Python 3 with its standard library and logs the UTC date/time, session name or ID, and tool name to `.github/hooks/tool-use.log` without recording arguments or changing permission decisions. The log is ignored by Git. The dev container installs Python; rebuild an existing container to apply the change.
+
+Select the Copilot session target in VS Code, trust the workspace, and start a new session to load the hook. Run a task that uses a tool and check the log. Hook availability also depends on organization policy. Cloud session logs are ephemeral.
+
 # About
 
 **FootballResultsWeb** is an ASP.NET Core Razor Pages web application that displays football match results (for teams and countries) from around the world. It showcases a clean, responsive UI built with Bootstrap.
