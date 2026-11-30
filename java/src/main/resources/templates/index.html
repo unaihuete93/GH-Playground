@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Football Match Results')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <section class="results">
+        <div class="heading">
+            <h1>&#9917; Football Match Results</h1>
+            <p class="lead">Latest game scores from around the world</p>
+        </div>
+        <div class="match-grid">
+            <article class="card" th:each="match : ${matches}">
+                <div class="card-header">
+                    <strong th:text="${match.competition}">Competition</strong>
+                    <time th:datetime="${match.matchDate}"
+                          th:text="${#temporals.format(match.matchDate, 'MMM dd, yyyy HH:mm', T(java.util.Locale).ENGLISH)}">Match date</time>
+                </div>
+                <div class="card-body">
+                    <div class="match-score">
+                        <h2 class="home-team" th:text="${match.homeTeam}">Home team</h2>
+                        <div class="scores" aria-label="Score">
+                            <span class="badge" th:classappend="${match.homeScore > match.awayScore ? 'bg-success' : (match.homeScore < match.awayScore ? 'bg-danger' : 'bg-secondary')}"
+                                  th:text="${match.homeScore}">0</span>
+                            -
+                            <span class="badge" th:classappend="${match.awayScore > match.homeScore ? 'bg-success' : (match.awayScore < match.homeScore ? 'bg-danger' : 'bg-secondary')}"
+                                  th:text="${match.awayScore}">0</span>
+                        </div>
+                        <h2 class="away-team" th:text="${match.awayTeam}">Away team</h2>
+                    </div>
+                    <div class="draw" th:if="${match.homeScore == match.awayScore}">
+                        <span class="badge bg-warning">Draw</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

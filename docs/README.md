@@ -45,6 +45,7 @@ to use. Other coding agents are optional when using GitHub Copilot in VS Code.
 
 ## Index
 - [Documentation Home](README.md)
+- [Running the .NET and Java examples](running-examples.md)
 
 ## Authoring Notes
 - Add one page per topic.
