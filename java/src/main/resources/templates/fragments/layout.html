@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${title} + ' - FootballResultsWeb'">FootballResultsWeb</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css" />
+</head>
+<body>
+<header th:fragment="header">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container nav-content">
+            <a class="navbar-brand" th:href="@{/}">FootballResultsWeb</a>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/Privacy}">Privacy</a>
+        </div>
+    </nav>
+</header>
+<footer th:fragment="footer">
+    <div class="container">
+        &#169; 2026 - FootballResultsWeb - <a th:href="@{/Privacy}">Privacy</a>
+    </div>
+</footer>
+</body>
+</html>

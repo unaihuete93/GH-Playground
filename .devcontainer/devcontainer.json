@@ -1,13 +1,17 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/dotnet
 {
-	"name": "C# (.NET)",
+	"name": "Football Results (.NET and Java)",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"image": "mcr.microsoft.com/devcontainers/dotnet:1-10.0-preview",
 	"features": {
 		"ghcr.io/devcontainers/features/azure-cli:1": {},
 		"ghcr.io/devcontainers/features/github-cli:1": {},
 		"ghcr.io/devcontainers/features/copilot-cli:1": {},
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "21",
+			"installMaven": "true"
+		},
 		"ghcr.io/va-h/devcontainers-features/uv:1": {}
 	},
 	"remoteEnv": {
@@ -18,7 +22,7 @@
 	// "features": {},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	"forwardPorts": [5000, 5001],
+	"forwardPorts": [5045, 7165, 8080],
 	// "portsAttributes": {
 	//		"5001": {
 	//			"protocol": "https"
@@ -26,13 +30,14 @@
 	// }
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "bash -lc 'set -euo pipefail; if ! command -v gh >/dev/null 2>&1; then echo \"GitHub CLI (gh) is required but not installed\" >&2; exit 1; fi; if ! gh extension list | grep -q \"github/gh-codeql\"; then gh extension install github/gh-codeql; else gh extension upgrade github/gh-codeql || true; fi; if ! gh extension list | grep -q \"github/gh-aw\"; then gh extension install github/gh-aw; else gh extension upgrade github/gh-aw || true; fi; if ! grep -q \"alias codeql=\\\"gh codeql\\\"\" \"$HOME/.bashrc\"; then echo \"\" >> \"$HOME/.bashrc\"; echo \"# Added by devcontainer: CodeQL via GitHub CLI\" >> \"$HOME/.bashrc\"; echo \"alias codeql=\\\"gh codeql\\\"\" >> \"$HOME/.bashrc\"; fi; uv python install 3.12 --default; uv tool install specify-cli --python 3.12 --from git+https://github.com/github/spec-kit.git@v1.4.5; dotnet restore'",
+	"postCreateCommand": "bash -lc 'set -euo pipefail; if ! command -v gh >/dev/null 2>&1; then echo \"GitHub CLI (gh) is required but not installed\" >&2; exit 1; fi; if ! gh extension list | grep -q \"github/gh-codeql\"; then gh extension install github/gh-codeql; else gh extension upgrade github/gh-codeql || true; fi; if ! gh extension list | grep -q \"github/gh-aw\"; then gh extension install github/gh-aw; else gh extension upgrade github/gh-aw || true; fi; if ! grep -q \"alias codeql=\\\"gh codeql\\\"\" \"$HOME/.bashrc\"; then echo \"\" >> \"$HOME/.bashrc\"; echo \"# Added by devcontainer: CodeQL via GitHub CLI\" >> \"$HOME/.bashrc\"; echo \"alias codeql=\\\"gh codeql\\\"\" >> \"$HOME/.bashrc\"; fi; uv python install 3.12 --default; uv tool install specify-cli --python 3.12 --from git+https://github.com/github/spec-kit.git@v1.4.5; dotnet restore dotnet/GH-Playground.sln'",
 	"customizations": {
 		"vscode": {
 			"extensions": [
 				"GitHub.copilot",
 				"GitHub.vscode-codeql",
 				"ms-dotnettools.csdevkit",
+				"vscjava.vscode-java-pack",
 				"github.vscode-github-actions",
 				"ms-azuretools.vscode-containers"
 			]

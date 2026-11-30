@@ -2,7 +2,7 @@
 
 ## Overview
 
-This folder contains custom QL queries for analyzing the `FootballResultsWeb` C# project locally. The queries target intentional vulnerabilities in `src/Controllers/DemoVulnerableController.cs`.
+This folder contains custom QL queries for analyzing the `FootballResultsWeb` C# project locally. The queries target intentional vulnerabilities in `dotnet/src/Controllers/DemoVulnerableController.cs`.
 
 ## Audience
 
@@ -48,7 +48,7 @@ Run from the workspace root:
 ```bash
 codeql database create codeql-db \
   --language=csharp \
-  --command="dotnet build src/FootballResultsWeb.csproj" \
+  --command="dotnet build dotnet/src/FootballResultsWeb.csproj" \
   --overwrite
 ```
 
@@ -57,7 +57,7 @@ Equivalent with `gh`:
 ```bash
 gh codeql database create codeql-db \
   --language=csharp \
-  --command="dotnet build src/FootballResultsWeb.csproj" \
+  --command="dotnet build dotnet/src/FootballResultsWeb.csproj" \
   --overwrite
 ```
 
@@ -163,7 +163,7 @@ Expected:
 
 ## Troubleshooting
 
-- **Build fails during database create** — confirm `dotnet build src/FootballResultsWeb.csproj` succeeds on its own first.
+- **Build fails during database create** — confirm `dotnet build dotnet/src/FootballResultsWeb.csproj` succeeds on its own first.
 - **`Could not resolve library path for .../codeql-queries`** — install pack dependencies first:
   - `codeql pack install --dir codeql-queries`
   - or `gh codeql pack install --dir codeql-queries`
