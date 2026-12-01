@@ -1,5 +1,6 @@
 ﻿using FootballResultsWeb.Pages;
 using FootballResultsWeb.Models;
+using FootballResultsWeb.Services;
 
 namespace FootballResultsWeb.Tests;
 
@@ -101,6 +102,42 @@ public class IndexModelTests
         {
             Assert.True(match.HomeScore >= 0, "Home score should be non-negative");
             Assert.True(match.AwayScore >= 0, "Away score should be non-negative");
+        }
+    }
+}
+
+// written by Copilot
+/// <summary>
+/// Unit tests for the football match service
+/// </summary>
+public class FootballMatchServiceTests
+{
+    [Fact]
+    public void GetMatches_ReturnsSeventeenValidPastMatches()
+    {
+        var timeProvider = new FixedTimeProvider(
+            new DateTimeOffset(2026, 12, 1, 14, 0, 0, TimeSpan.Zero));
+        var service = new FootballMatchService(timeProvider);
+
+        var matches = service.GetMatches();
+
+        Assert.Equal(17, matches.Count);
+        Assert.All(matches, match =>
+        {
+            Assert.NotEmpty(match.HomeTeam);
+            Assert.NotEmpty(match.AwayTeam);
+            Assert.NotEmpty(match.Competition);
+            Assert.True(match.HomeScore >= 0);
+            Assert.True(match.AwayScore >= 0);
+            Assert.True(match.MatchDate <= timeProvider.GetLocalNow().DateTime);
+        });
+    }
+
+    private sealed class FixedTimeProvider(DateTimeOffset localNow) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow()
+        {
+            return localNow;
         }
     }
 }
