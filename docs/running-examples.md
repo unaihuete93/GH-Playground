@@ -63,6 +63,22 @@ Run all commands below from the repository root.
    Open `http://localhost:8080` and `http://localhost:8080/Privacy`. No database,
    JavaScript build or external stylesheets are required.
 
+   If Maven reports that `java/pom.xml` does not exist, confirm the terminal is
+   at `/workspaces/GH-Playground`, then use an absolute POM path:
+
+   ```bash
+   cd /workspaces/GH-Playground
+   mvn --batch-mode -f /workspaces/GH-Playground/java/pom.xml verify
+   mvn -f /workspaces/GH-Playground/java/pom.xml spring-boot:run
+   ```
+
+   Keep the Spring Boot process running and verify the HTTP response in a
+   separate terminal:
+
+   ```bash
+   curl --fail --head http://localhost:8080
+   ```
+
 5. Optional: build and run the existing .NET Docker image with its app directory
    as the build context:
 

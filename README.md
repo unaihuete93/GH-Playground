@@ -96,6 +96,22 @@ mvn -f java/pom.xml spring-boot:run
 Open `http://localhost:8080`. See [Running the examples](docs/running-examples.md)
 for validation, Docker and troubleshooting instructions.
 
+If Maven reports that `java/pom.xml` does not exist, change to the repository
+root first or use the absolute POM path:
+
+```bash
+cd /workspaces/GH-Playground
+mvn --batch-mode -f /workspaces/GH-Playground/java/pom.xml verify
+mvn -f /workspaces/GH-Playground/java/pom.xml spring-boot:run
+```
+
+Keep the final Maven command running in the terminal. Verify it from another
+terminal with:
+
+```bash
+curl --fail --head http://localhost:8080
+```
+
 CI builds and tests both examples. Azure deployment continues to publish only the .NET app.
 
 ## Using Spec Kit
