@@ -1,8 +1,12 @@
+using FootballResultsWeb.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddControllers();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IFootballMatchService, FootballMatchService>();
 
 var app = builder.Build();
 
